@@ -301,8 +301,8 @@
         <li>1st place: {dues * 3}$</li>
         <li>2nd place: {dues * 2}$</li>
         <li>3rd place: {dues}$</li>
-        <li>Highest Weekly Points (Until Week 15): {dues * 0.25}$</li>
-        <li>Most Regular Season Wins: {dues * 0.65}$</li> 
+        <li>Highest Weekly Points (Until Week 15): {(dues * 0.25).toFixed(2)}$</li>
+        <li>Most Regular Season Wins: {(dues * 0.5).toFixed(2)}$</li>
     </ul>
     <p>In the event that a manager was fined due to late payment, their extra fee will be added to the winner's payout. If new managers come into the league and the payout is smaller, the difference will come out of the regular season wins prize.</p>
     
