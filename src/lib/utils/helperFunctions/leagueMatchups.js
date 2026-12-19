@@ -54,8 +54,33 @@ export const getLeagueMatchups = async () => {
 		}
 	}
 
+	// playoff weeks (kept separate so regular-season consumers are unaffected): only weeks that have been played
+	const playoffWeeks = [];
+	const playoffStart = leagueData.settings.playoff_week_start;
+	const playoffEnd = (leagueData.status == 'complete' || nflState.season_type == 'post') ? 18 : Math.min(18, week);
+	if(playoffEnd >= playoffStart) {
+		try {
+			const requests = [];
+			for(let i = playoffStart; i <= playoffEnd; i++) {
+				requests.push(fetch(`https://api.sleeper.app/v1/league/${leagueID}/matchups/${i}`, {compress: true}));
+			}
+			const responses = await waitForAll(...requests);
+			const bodies = await waitForAll(...responses.map((r) => r.json()));
+			bodies.forEach((data, idx) => {
+				if(!Array.isArray(data) || !data.some((m) => m.points > 0)) return;
+				const processed = processMatchups(data, playoffStart + idx, true);
+				if(processed) {
+					playoffWeeks.push({ matchups: processed.matchups, week: processed.week });
+				}
+			});
+		} catch(err) {
+			console.error(err);
+		}
+	}
+
 	const matchupsResponse = {
 		matchupWeeks,
+		playoffWeeks,
 		year,
 		week,
 		regularSeasonLength
@@ -66,12 +91,13 @@ export const getLeagueMatchups = async () => {
 	return matchupsResponse;
 }
 
-const processMatchups = (inputMatchups, week) => {
+const processMatchups = (inputMatchups, week, dropUnpaired = false) => {
 	if(!inputMatchups || inputMatchups.length == 0) {
 		return false;
 	}
 	const matchups = {};
 	for(const match of inputMatchups) {
+		if(dropUnpaired && !match.matchup_id) continue;
 		if(!matchups[match.matchup_id]) {
 			matchups[match.matchup_id] = [];
 		}
@@ -81,6 +107,9 @@ const processMatchups = (inputMatchups, week) => {
 			points: match.starters_points,
 			total: match.points,
 		})
+	}
+	if(dropUnpaired && Object.keys(matchups).length == 0) {
+		return false;
 	}
 	return {matchups, week};
 }

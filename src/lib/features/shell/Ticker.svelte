@@ -1,6 +1,6 @@
 <script>
 	import { getTeamFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
-	import { latestPlayedWeek, gamesOf } from '$lib/features/matchups/weekly';
+	import { latestPlayedWeek, gamesOf, allWeeks } from '$lib/features/matchups/weekly';
 
 	let { matchupsData, teamManagersData } = $props();
 	const loaded = $derived(Promise.all([matchupsData, teamManagersData]));
@@ -11,7 +11,7 @@
 	{#await loaded}
 		<span class="label">Loading scores…</span>
 	{:then [m, tm]}
-		{@const wk = latestPlayedWeek(m.matchupWeeks)}
+		{@const wk = latestPlayedWeek(allWeeks(m))}
 		{#if wk}
 			{@const games = gamesOf(wk)}
 			<span class="label">WK {wk.week}</span>

@@ -15,3 +15,6 @@ export const weeklyHighs = (weeks) =>
 		const top = entries(w).reduce((a, b) => (b.total > a.total ? b : a));
 		return { week: w.week, rosterID: top.roster_id, total: top.total };
 	});
+
+/** Regular-season weeks followed by any playoff weeks that have been played. */
+export const allWeeks = (m) => [...m.matchupWeeks, ...(m.playoffWeeks ?? [])];

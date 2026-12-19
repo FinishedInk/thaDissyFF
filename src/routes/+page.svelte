@@ -6,7 +6,7 @@
 	import PrizePool from '$lib/features/home/PrizePool.svelte';
 	import MatchupList from '$lib/features/matchups/MatchupList.svelte';
 	import StandingsTable from '$lib/features/standings/StandingsTable.svelte';
-	import { latestPlayedWeek } from '$lib/features/matchups/weekly';
+	import { latestPlayedWeek, allWeeks } from '$lib/features/matchups/weekly';
 
 	let { data } = $props();
 	const loaded = $derived(Promise.all([data.matchupsData, data.teamManagersData]));
@@ -21,7 +21,7 @@
 				{#await loaded}
 					<Skeleton rows={6} />
 				{:then [m, tm]}
-					{@const wk = latestPlayedWeek(m.matchupWeeks)}
+					{@const wk = latestPlayedWeek(allWeeks(m))}
 					{#if wk}
 						<p class="muted wk">Week {wk.week} · <a href="/matchups?week={wk.week}">all matchups →</a></p>
 						<MatchupList week={wk} teamManagers={tm} year={m.year} />
