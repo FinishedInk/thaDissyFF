@@ -1,44 +1,20 @@
 <script>
-	import LinearProgress from '@smui/linear-progress';
-	import { Rivalry } from '$lib/components'
-	import { waitForAll } from '$lib/utils/helper';
+	import Card from '$lib/ui/Card.svelte';
+	import Skeleton from '$lib/ui/Skeleton.svelte';
+	import RivalryView from '$lib/features/rivalry/RivalryView.svelte';
 
-	export let data;
-	const {
-        leagueTeamManagerData,
-        playersData,
-        transactionsData,
-        recordsData,
-        playerOne,
-        playerTwo,
-    } = data;
+	let { data } = $props();
+	const loaded = $derived(Promise.all([data.leagueTeamManagerData, data.playersData, data.transactionsData, data.recordsData]));
 </script>
 
-<style>
-	.holder {
-		position: relative;
-		z-index: 1;
-	}
-	.loading {
-		display: block;
-		width: 85%;
-		max-width: 500px;
-		margin: 80px auto;
-	}
-</style>
+<svelte:head><title>Rivalry | Tha Dissy</title></svelte:head>
 
-<div class="holder">
-	{#await waitForAll(leagueTeamManagerData, playersData, transactionsData, recordsData)}
-		<div class="loading">
-			<p>Gathering information...</p>
-			<br />
-			<LinearProgress indeterminate />
-		</div>
-	{:then [leagueTeamManagers, playersInfo, transactionsInfo, recordsInfo]}
-		<!-- promise was fulfilled -->
-		<Rivalry {leagueTeamManagers} {playersInfo} {transactionsInfo} {recordsInfo} {playerOne} {playerTwo} />
+<div class="l-page">
+	{#await loaded}
+		<Card title="Rivalry"><Skeleton rows={8} /></Card>
+	{:then [teamManagers, playersInfo, transactionsInfo, recordsInfo]}
+		<RivalryView {teamManagers} {playersInfo} {transactionsInfo} {recordsInfo} playerOne={data.playerOne} playerTwo={data.playerTwo} />
 	{:catch error}
-		<!-- promise was rejected -->
-		<p>Something went wrong: {error.message}</p>
+		<Card title="Rivalry"><p class="muted">Couldn’t load rivalry data: {error.message}</p></Card>
 	{/await}
 </div>

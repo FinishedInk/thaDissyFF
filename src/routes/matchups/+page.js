@@ -1,12 +1,6 @@
-import { getBrackets, getLeagueMatchups, getLeagueTeamManagers, loadPlayers } from '$lib/utils/helper';
+import { loadPlayers } from '$lib/utils/helper';
 
-export async function load({ url, fetch }) {
-    const queryWeek = url?.searchParams?.get('week');
-    return {
-        queryWeek: isNaN(queryWeek) ? null : queryWeek,
-        matchupsData: getLeagueMatchups(),
-        bracketsData: getBrackets(),
-        leagueTeamManagersData: getLeagueTeamManagers(),
-        playersData: loadPlayers(fetch),
-    };
+export function load({ url }) {
+	const week = parseInt(url.searchParams.get('week') ?? '', 10);
+	return { queryWeek: Number.isNaN(week) ? null : week, playersData: loadPlayers(null) };
 }

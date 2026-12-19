@@ -15,84 +15,23 @@
 </script>
 
 <style>
-    .constitution {
-        position: relative;
-        z-index: 1;
-        width: 92%;
-        max-width: 800px;
-        margin: 8em auto 10em;
-    }
-
-    h1 {
-        font-size: 2em;
-        line-height: 1.2em;
-        text-align: center;
-        margin: 2em 0 1.5em;
-    }
-
-    h2 {
-        font-size: 1.5em;
-        line-height: 1.2em;
-    }
-
-    h3 {
-        text-decoration: underline;
-        font-size: 1.3em;
-        line-height: 1.2em;
-    }
-
-    h4 {
-        text-decoration: underline;
-        margin-left: 2em;
-        font-size: 1.2em;
-        line-height: 1.2em;
-    }
-
-    h5 {
-        margin-left: 6em;
-        font-size: 0.8em;
-        line-height: 1.1em;
-    }
-
-    .subBlock {
-        margin-left: 2.4em;
-    }
-
-    .sectionHeading {
-        margin: 4em 0 1.5em;
-    }
-
-    .subSectionHeading {
-        margin: 1.5em 0 1.5em;
-    }
-
-    .underscore {
-        text-decoration: underline;
-    }
-
-    .right {
-        text-align: right;
-    }
-
-    .positionMaximums td {
-        min-width: 3em;
-    }
-
-    .noUnderscore {
-        text-decoration: none;
-    }
-
-    .clickable {
-        cursor: pointer;
-    }
-
-    .clickable:hover {
-        color: #00316b;
-    }
-
-    p {
-        color: #777;
-    }
+    .constitution { max-width: 800px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { font-size: 2em; line-height: 1.2; text-align: center; margin: 1em 0 1.2em; color: var(--accent); }
+    h2 { font-size: 1.4em; margin: 1.6em 0 0.6em; }
+    h3 { font-size: 1.15em; margin: 1.4em 0 0.4em; }
+    h4 { font-size: 1.02em; margin: 0.9em 0 0.3em 1.2em; font-weight: 600; }
+    h5 { font-size: 0.95em; margin: 0.5em 0 0.2em 2.4em; font-weight: 500; color: var(--muted); }
+    .noUnderscore { text-decoration: none; }
+    .underscore { text-decoration: underline; }
+    .clickable { cursor: pointer; }
+    .clickable:hover { color: var(--accent); }
+    .sectionHeading { margin-top: 2.4em; padding-top: 1em; border-top: 1px solid var(--line); color: var(--accent); }
+    .subSectionHeading { margin-top: 1.6em; }
+    .subBlock { margin-left: 1.2em; padding-left: 1em; border-left: 2px solid var(--line); }
+    .right { text-align: right; }
+    .positionMaximums { border-collapse: collapse; margin: 0.8em 0; }
+    .positionMaximums td, .positionMaximums th { padding: 4px 14px; border-bottom: 1px solid var(--line); }
+    p { line-height: 1.65; color: var(--text); }
 </style>
 
 <div class="constitution">

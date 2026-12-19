@@ -161,8 +161,8 @@ export const generateGraph = ({stats, x, stat, header, field, short, secondField
  */
  export const sortHighAndLow = (arr, field) => {
 	const sorted = arr.sort((a, b) => b[field] - a[field]);
-	const high = sorted.slice(0, 10);
-	const low = sorted.slice(-10).reverse();
+	const high = sorted.slice(0, 20);
+	const low = sorted.slice(-20).reverse();
 	return [high, low]
 }
 

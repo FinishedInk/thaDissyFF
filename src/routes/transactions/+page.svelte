@@ -1,44 +1,20 @@
 <script>
-	import LinearProgress from '@smui/linear-progress';
-	import { TransactionsPage } from '$lib/components'
-    import { waitForAll } from '$lib/utils/helper';
+	import Card from '$lib/ui/Card.svelte';
+	import Skeleton from '$lib/ui/Skeleton.svelte';
+	import TransactionsView from '$lib/features/transactions/TransactionsView.svelte';
 
-    export let data;
-    const {show, query, page, playersData, transactionsData, leagueTeamManagersData} = data;
-
-	const perPage = 10;
+	let { data } = $props();
+	const loaded = $derived(Promise.all([data.transactionsData, data.playersData, data.leagueTeamManagersData]));
 </script>
 
-<style>
-    #main {
-        position: relative;
-        z-index: 1;
-        display: block;
-        margin: 30px auto;
-		width: 95%;
-		max-width: 1000px;
-        overflow-y: hidden;
-    }
+<svelte:head><title>Transactions | Tha Dissy</title></svelte:head>
 
-	.loading {
-		display: block;
-		position: relative;
-		z-index: 1;
-		width: 85%;
-		max-width: 500px;
-		margin: 80px auto;
-	}
-</style>
-
-<div id="main">
-    {#await waitForAll(transactionsData, playersData, leagueTeamManagersData)}
-        <div class="loading" >
-            <p>Loading league transactions...</p>
-            <LinearProgress indeterminate />
-        </div>
-    {:then [{transactions, currentTeams, stale}, playersInfo, leagueTeamManagers]}
-        <TransactionsPage {playersInfo} {stale} {transactions} {currentTeams} {show} {query} queryPage={page} {perPage} postUpdate={true} {leagueTeamManagers} />
-    {:catch error}
-        <p class="center">Something went wrong: {error.message}</p>
-    {/await}
+<div class="l-page">
+	{#await loaded}
+		<Card title="Transactions"><Skeleton rows={10} /></Card>
+	{:then [{ transactions }, playersInfo, teamManagers]}
+		<TransactionsView {transactions} {playersInfo} {teamManagers} />
+	{:catch error}
+		<Card title="Transactions"><p class="muted">Couldn’t load transactions: {error.message}</p></Card>
+	{/await}
 </div>

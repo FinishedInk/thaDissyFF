@@ -1,36 +1,19 @@
 <script>
-	import LinearProgress from '@smui/linear-progress';
-	import { Rosters } from '$lib/components'
+	import Card from '$lib/ui/Card.svelte';
+	import Skeleton from '$lib/ui/Skeleton.svelte';
+	import RostersView from '$lib/features/rosters/RostersView.svelte';
 
-	export let data;
-	const rostersInfo = data.rostersInfo;
+	let { data } = $props();
 </script>
 
-<style>
-	.holder {
-		position: relative;
-		z-index: 1;
-	}
-	.loading {
-		display: block;
-		width: 85%;
-		max-width: 500px;
-		margin: 80px auto;
-	}
-</style>
+<svelte:head><title>Rosters | Tha Dissy</title></svelte:head>
 
-<div class="holder">
-	{#await rostersInfo}
-		<div class="loading">
-			<p>Retrieving roster data...</p>
-			<br />
-			<LinearProgress indeterminate />
-		</div>
-	{:then [leagueData, rosterData, leagueTeamManagers, playersInfo]}
-		<!-- promise was fulfilled -->
-		<Rosters {leagueData} {rosterData} {leagueTeamManagers} {playersInfo} /> <!-- displays rosters -->
+<div class="l-page">
+	{#await data.rostersInfo}
+		<Card title="Rosters"><Skeleton rows={10} /></Card>
+	{:then [leagueData, rosterData, teamManagers, playersInfo]}
+		<RostersView {leagueData} {rosterData} {teamManagers} {playersInfo} />
 	{:catch error}
-		<!-- promise was rejected -->
-		<p>Something went wrong: {error.message}</p>
+		<Card title="Rosters"><p class="muted">Couldn’t load rosters: {error.message}</p></Card>
 	{/await}
 </div>

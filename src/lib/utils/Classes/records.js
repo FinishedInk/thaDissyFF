@@ -46,6 +46,10 @@ Records.prototype.confirmManagerRecord = function(managerID) {
             pOGames: 0,
             byes: 0,
             playoffAppearances: 0,
+            games: 0,
+            h2hWins: 0,
+            h2hLosses: 0,
+            h2hTies: 0,
         }
     }
 }
@@ -80,7 +84,7 @@ Records.prototype.confirmRosterRecord = function(rosterID) {
  * @param {number} recordsData.pOGames
  * @param {number} recordsData.byes
  */
-Records.prototype.updateManagerRecord = function(managers, {rosterID, year, wins, losses, ties, fptsPerGame, fptsFor, fptsAgainst, potentialPoints, pOGames, byes}) {
+Records.prototype.updateManagerRecord = function(managers, {rosterID, year, wins, losses, ties, fptsPerGame, fptsFor, fptsAgainst, potentialPoints, pOGames, byes, games = 0, h2hWins = 0, h2hLosses = 0, h2hTies = 0}) {
     // check that a roster record has already been started for a given roster ID
     for(const managerID of managers) {
         this.confirmManagerRecord(managerID);
@@ -95,6 +99,10 @@ Records.prototype.updateManagerRecord = function(managers, {rosterID, year, wins
         this.leagueManagerRecords[managerID].pOGames += pOGames;
         this.leagueManagerRecords[managerID].byes += byes;
         this.leagueManagerRecords[managerID].playoffAppearances ++;
+        this.leagueManagerRecords[managerID].games += games;
+        this.leagueManagerRecords[managerID].h2hWins += h2hWins;
+        this.leagueManagerRecords[managerID].h2hLosses += h2hLosses;
+        this.leagueManagerRecords[managerID].h2hTies += h2hTies;
     }
     
     this.confirmRosterRecord(rosterID);
@@ -109,6 +117,10 @@ Records.prototype.updateManagerRecord = function(managers, {rosterID, year, wins
         potentialPoints,
         pOGames,
         byes,
+        games,
+        h2hWins,
+        h2hLosses,
+        h2hTies,
         rosterID,
         year,
     });

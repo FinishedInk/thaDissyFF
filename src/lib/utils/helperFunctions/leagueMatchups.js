@@ -79,6 +79,7 @@ const processMatchups = (inputMatchups, week) => {
 			roster_id: match.roster_id,
 			starters: match.starters,
 			points: match.starters_points,
+			total: match.points,
 		})
 	}
 	return {matchups, week};

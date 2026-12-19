@@ -1,5 +1,6 @@
 export const leagueID = "1310420611469697024"; // your league ID
 export const leagueName = "Tha Dissy"; // your league name
+export const medianSeasons = [2025, 2026]; // seasons with an extra "vs. the league median" game each week (inflates W/L, so it is excluded from games played, PPG and H2H)
 export const dues = 15; // (optional) used in template constitution page
 export const dynasty = true; // true for dynasty leagues, false for redraft and keeper
 export const enableBlog = true; // requires VITE_CONTENTFUL_ACCESS_TOKEN and VITE_CONTENTFUL_SPACE environment variables

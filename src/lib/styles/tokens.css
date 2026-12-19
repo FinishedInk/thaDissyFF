@@ -1,0 +1,33 @@
+/* Midnight Pitch — single source of truth for colour, type, spacing */
+:root {
+	color-scheme: dark;
+
+	--bg: #0b1220;
+	--surface: #131c2e;
+	--surface-2: #192540;
+	--line: #22304a;
+	--text: #e6edf7;
+	--muted: #8a9bb8;
+	--accent: #3ddc97;
+	--accent-ink: #06231a;
+	--gold: #f5b73b;
+	--danger: #ff5c7a;
+
+	--font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	--radius: 10px;
+	--radius-sm: 6px;
+	--gap: 16px;
+	--header-h: 56px;
+	--ticker-h: 36px;
+}
+
+:root {
+	--pos-qb: #ff6b8b;
+	--pos-rb: #3ddc97;
+	--pos-wr: #5aa9ff;
+	--pos-te: #f5b73b;
+	--pos-k: #b48cff;
+	--pos-def: #8a9bb8;
+}

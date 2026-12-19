@@ -1,5 +1,6 @@
 import { getLeagueData } from './leagueData';
-import { leagueID } from '$lib/utils/leagueInfo';
+import { leagueID, medianSeasons } from '$lib/utils/leagueInfo';
+import { tallyH2H, gamesPlayed } from './recordsMath';
 import { getNflState } from './nflState';
 import { getLeagueRosters } from "./leagueRosters";
 import { waitForAll } from './multiPromise';
@@ -140,10 +141,6 @@ const processRegularSeason = async ({rosters, leagueData, curSeason, week, regul
 		week = leagueData.settings.playoff_week_start - 1;
 	}
 
-	for(const rosterID in rosters) {
-		analyzeRosters({year, roster: rosters[rosterID], regularSeason});
-	}
-
 	// loop through each week of the season
 	const matchupsPromises = [];
 	let startWeek = parseInt(week);
@@ -164,6 +161,12 @@ const processRegularSeason = async ({rosters, leagueData, curSeason, week, regul
 		}
 	}
 	const matchupsData = await waitForAll(...matchupsJsonPromises).catch((err) => { console.error(err); });
+
+	// real head-to-head results (never includes "vs. league median" games)
+	const h2hByRoster = tallyH2H(matchupsData);
+	for(const rosterID in rosters) {
+		analyzeRosters({year, roster: rosters[rosterID], regularSeason, h2h: h2hByRoster[rosterID]});
+	}
 
 	// now that we've used the current season ID for everything we need, set it to the previous season
 	curSeason = leagueData.previous_league_id;
@@ -216,7 +219,7 @@ const processRegularSeason = async ({rosters, leagueData, curSeason, week, regul
  * @param {Object} rosterData.roster the roster being analyzed
  * @param {Records} rosterData.regularSeason the global regularSeason object that will be updated and returned
  */
-const analyzeRosters = ({year, roster, regularSeason}) => {
+const analyzeRosters = ({year, roster, regularSeason, h2h}) => {
     // team name and logo are tied to the ownerID
     const rosterID = roster.roster_id;
 
@@ -227,7 +230,12 @@ const analyzeRosters = ({year, roster, regularSeason}) => {
 
 	// fptsFor and fptsPerGame are used for both rosterRecords and seasonLongPoints
 	const fptsFor = roster.settings.fpts + (roster.settings.fpts_decimal / 100);
-	const fptsPerGame = round(fptsFor / (roster.settings.wins + roster.settings.losses + roster.settings.ties));
+	// games = weeks actually played. Median seasons add a second W/L every week, so wins+losses+ties would double count.
+	const hasMedian = medianSeasons.includes(year);
+	const decided = roster.settings.wins + roster.settings.losses + roster.settings.ties;
+	const h2hRecord = h2h ?? (hasMedian ? null : { wins: roster.settings.wins, losses: roster.settings.losses, ties: roster.settings.ties });
+	const games = gamesPlayed({ h2h: h2hRecord, decided, hasMedian }) || 1;
+	const fptsPerGame = round(fptsFor / games);
 
 	const rosterRecords = {
 		wins:  roster.settings.wins,
@@ -237,6 +245,10 @@ const analyzeRosters = ({year, roster, regularSeason}) => {
 		fptsAgainst:  roster.settings.fpts_against + (roster.settings.fpts_against_decimal / 100),
 		fptsPerGame,
 		potentialPoints:  roster.settings.ppts + (roster.settings.ppts_decimal / 100),
+		games,
+		h2hWins: h2hRecord?.wins ?? 0,
+		h2hLosses: h2hRecord?.losses ?? 0,
+		h2hTies: h2hRecord?.ties ?? 0,
 		rosterID,
 		year,
 	}

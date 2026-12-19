@@ -1,16 +1,9 @@
-import {
-    getLeagueTeamManagers,
-    managers,
-} from '$lib/utils/helper';
+import { getLeagueTeamManagers, loadPlayers, managers } from '$lib/utils/helper';
 
 export async function load() {
-    if(!managers.length) return {managers};
-    const leagueTeamManagersData = getLeagueTeamManagers();
-
-    const props = {
-        managers,
-        leagueTeamManagersData
-    }
-
-    return props;
+	return {
+		managers,
+		leagueTeamManagersData: getLeagueTeamManagers(),
+		playersData: loadPlayers(null)
+	};
 }

@@ -1,35 +1,25 @@
 <script>
-	import LinearProgress from '@smui/linear-progress';
-	import { News, Resources } from '$lib/components';
+	import Card from '$lib/ui/Card.svelte';
+	import Skeleton from '$lib/ui/Skeleton.svelte';
+	import ResourceList from '$lib/features/resources/ResourceList.svelte';
+	import NewsList from '$lib/features/news/NewsList.svelte';
 
-	export let data;
-	const articlesData = data.articlesData;
+	let { data } = $props();
 </script>
 
+<svelte:head><title>Resources | Tha Dissy</title></svelte:head>
+
+<div class="l-page stack">
+	<ResourceList />
+	{#await data.articlesData}
+		<Card title="Fantasy news"><Skeleton rows={8} /></Card>
+	{:then news}
+		<NewsList {news} />
+	{:catch error}
+		<Card title="Fantasy news"><p class="muted">Couldn’t load news: {error.message}</p></Card>
+	{/await}
+</div>
+
 <style>
-	.loading {
-		position: relative;
-		z-index: 1;
-        width: 85%;
-        margin: 0 auto 60px;
-        max-width: 800px;
-    }
+	.stack { display: grid; gap: var(--gap); }
 </style>
-
-<Resources />
-
-<hr />
-
-{#await articlesData}
-	<div class="loading">
-		<p>Retrieving fantasy news...</p>
-		<br />
-		<LinearProgress indeterminate />
-	</div>
-{:then news}
-	<!-- promise was fulfilled -->
-	<News {news}/>
-{:catch error}
-	<!-- promise was rejected -->
-	<p>Something went wrong: {error.message}</p>
-{/await}

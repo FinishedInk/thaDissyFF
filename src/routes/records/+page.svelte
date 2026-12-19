@@ -1,35 +1,19 @@
 <script>
-	import LinearProgress from '@smui/linear-progress';
-	import { Records } from '$lib/components';
+	import Card from '$lib/ui/Card.svelte';
+	import Skeleton from '$lib/ui/Skeleton.svelte';
+	import RecordsView from '$lib/features/records/RecordsView.svelte';
 
-    export let data;
-    const recordsInfo = data.recordsInfo;
+	let { data } = $props();
 </script>
 
-<style>
-    #main {
-        position: relative;
-        z-index: 1;
-    }
-    .loading {
-        display: block;
-        width: 85%;
-        max-width: 500px;
-        margin: 80px auto;
-    }
-</style>
+<svelte:head><title>Records | Tha Dissy</title></svelte:head>
 
-<div id="main">
-    {#await recordsInfo}
-        <!-- promise is pending -->
-        <div class="loading">
-            <p>Loading league records...</p>
-            <LinearProgress indeterminate />
-        </div>
-    {:then [leagueData, {totals, stale}, leagueTeamManagers]}
-        <Records {leagueData} {totals} {stale} {leagueTeamManagers} />
-    {:catch error}
-        <!-- promise was rejected -->
-        <p>Something went wrong: {error.message}</p>
-    {/await}
+<div class="l-page">
+	{#await data.recordsInfo}
+		<Card title="Records"><Skeleton rows={10} /></Card>
+	{:then [leagueData, transactionsInfo, teamManagers]}
+		<RecordsView {leagueData} totals={transactionsInfo.totals} transactionsStale={transactionsInfo.stale} {teamManagers} />
+	{:catch error}
+		<Card title="Records"><p class="muted">Couldn’t load records: {error.message}</p></Card>
+	{/await}
 </div>

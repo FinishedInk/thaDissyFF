@@ -1,18 +1,14 @@
 <script>
-	import { Standings } from '$lib/components'
+	import Card from '$lib/ui/Card.svelte';
+	import StandingsTable from '$lib/features/standings/StandingsTable.svelte';
 
-	export let data;
-	const {standingsData, leagueTeamManagersData} = data;
+	let { data } = $props();
 </script>
 
-<style>
-	.holder {
-		position: relative;
-		z-index: 1;
-		text-align: center;
-	}
-</style>
+<svelte:head><title>Standings | Tha Dissy</title></svelte:head>
 
-<div class="holder">
-	<Standings {standingsData} {leagueTeamManagersData} />
+<div class="l-page">
+	<Card title="Standings">
+		<StandingsTable standingsData={data.standingsData} teamManagersData={data.teamManagersData} />
+	</Card>
 </div>
